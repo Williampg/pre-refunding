@@ -1,0 +1,11 @@
+tenor,spec,coef_bp,se,p,events,gdp_bp,eci_bp,payrolls_bp,fomc_bp,gdp_se,eci_se,payrolls_se,fomc_se
+10 Yr,Month-end controls only,7.2137,3.9331,0.0666,141,,,,,,,,
+10 Yr,"Adding GDP, payrolls and FOMC days",6.8848,4.2674,0.1067,141,-0.4741,,-3.2609,5.8687,5.363,,3.4697,3.4962
+10 Yr,"Month-end controls only, from Oct 1996",6.1265,4.2871,0.153,121,,,,,,,,
+10 Yr,"Adding GDP, ECI, payrolls and FOMC days, from Oct 1996",4.0581,4.8272,0.4005,121,-2.9325,8.125,-4.1904,5.3268,5.651,4.7631,3.6277,3.9037
+30 Yr,Month-end controls only,7.959,8.1564,0.3292,125,,,,,,,,
+30 Yr,"Adding GDP, payrolls and FOMC days",5.3369,8.883,0.548,125,2.3415,,-10.8299,9.2482,11.3963,,6.635,6.256
+30 Yr,"Month-end controls only, from Oct 1996",4.4817,9.193,0.6259,105,,,,,,,,
+30 Yr,"Adding GDP, ECI, payrolls and FOMC days, from Oct 1996",-3.5582,10.1649,0.7263,105,-1.8067,20.1731,-13.6062,8.6685,12.8553,9.7632,7.3501,7.2847
+10 Yr,"Events with no such release that day, from Oct 1996",-5.5286,5.5315,0.3176,43,,,,,,,,
+30 Yr,"Events with no such release that day, from Oct 1996",-18.2921,11.9085,0.1245,37,,,,,,,,

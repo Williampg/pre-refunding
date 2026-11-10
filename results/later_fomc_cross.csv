@@ -1,0 +1,13 @@
+tenor,proximity,group,events,mean_bp,se
+10 Yr,after_fomc,With GDP or ECI,30,25.5313,6.4266
+10 Yr,after_fomc,Neither,10,-3.2266,12.176
+10 Yr,before_fomc,With GDP or ECI,27,14.9153,8.5674
+10 Yr,before_fomc,Neither,17,-3.1289,7.3242
+10 Yr,no_fomc,With GDP or ECI,19,17.7586,15.2605
+10 Yr,no_fomc,Neither,16,-0.945,9.5405
+30 Yr,after_fomc,With GDP or ECI,29,37.7599,13.7263
+30 Yr,after_fomc,Neither,8,-12.0518,30.5887
+30 Yr,before_fomc,With GDP or ECI,23,34.5392,21.5511
+30 Yr,before_fomc,Neither,16,-12.3823,15.9466
+30 Yr,no_fomc,With GDP or ECI,14,33.5135,33.0088
+30 Yr,no_fomc,Neither,13,-0.6753,18.5306

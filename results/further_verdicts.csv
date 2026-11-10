@@ -1,0 +1,13 @@
+claim,tenor,estimate_bp,p,holm_p,matched_p,worst_year_p,smallest_without_a_year,without_largest_gain
+Gain after month-end control,10 Yr,7.2137,0.0666,0.6664,0.1335,0.1515,5.5881,6.3869
+"Gain, last three days of month",10 Yr,8.1053,0.1385,1.0,,,,
+"Gain, earlier in month",10 Yr,-0.4042,0.9442,1.0,,,,
+Gain beyond Bunds,10 Yr,7.2271,0.0603,0.6629,,,,
+Gain after month-end control,30 Yr,7.959,0.3292,1.0,0.3181,0.5714,4.5749,6.3493
+"Gain, last three days of month",30 Yr,11.0335,0.3456,1.0,,,,
+"Gain, earlier in month",30 Yr,-7.2511,0.5318,1.0,,,,
+Gain beyond Bunds,30 Yr,4.6473,0.5965,1.0,,,,
+10Y yield move: real yield,10 Yr,-1.01,0.0518,0.6219,,,,
+10Y yield move: breakeven,10 Yr,-0.1013,0.7614,1.0,,,,
+10Y yield move: term premium,10 Yr,-0.7275,0.1072,0.965,,,,
+10Y yield move: expected rate path,10 Yr,-0.2842,0.3305,1.0,,,,

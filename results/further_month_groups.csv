@@ -1,0 +1,13 @@
+kind,tenor,label,to_end_0,to_end_1,to_end_2,coef_bp,se,p
+Ordinary days,10 Yr,"Feb, May, Aug, Nov",12.4788,7.2649,4.8578,,,
+Ordinary days,10 Yr,"Jan, Apr, Jul, Oct",16.9974,1.92,-1.7288,,,
+Ordinary days,10 Yr,"Mar, Jun, Sep, Dec",5.0213,8.505,7.5788,,,
+Gain,10 Yr,"Pooled, as in the plan",,,,7.2137,3.9331,0.0666
+Gain,10 Yr,Specific to each group of months,,,,6.9526,4.334,0.1087
+Gain,10 Yr,Specific to each calendar month,,,,6.6387,4.3195,0.1243
+Ordinary days,30 Yr,"Feb, May, Aug, Nov",28.8122,10.4349,6.751,,,
+Ordinary days,30 Yr,"Jan, Apr, Jul, Oct",37.5631,0.7521,-1.1358,,,
+Ordinary days,30 Yr,"Mar, Jun, Sep, Dec",2.6832,18.2853,15.7442,,,
+Gain,30 Yr,"Pooled, as in the plan",,,,7.959,8.1564,0.3292
+Gain,30 Yr,Specific to each group of months,,,,5.0748,9.0576,0.5753
+Gain,30 Yr,Specific to each calendar month,,,,4.8396,8.9803,0.5899

@@ -1,0 +1,524 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,array}
+\usepackage[round]{natbib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\sloppy
+\graphicspath{{figures/}}
+\renewcommand{\topfraction}{0.85}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.8}
+\title{Do Treasuries Still Rally Before Refunding Announcements? A Free-Data Replication and Post-Sample Test}
+\author{William Pham Grevskott\thanks{Independent work completed after the author's MSc at Imperial College London. It was not supervised or reviewed by the College and does not represent its views. This is research, not investment advice. Contact: williampgrevskott@gmail.com; \url{https://github.com/Williampg}.}\\[3pt]
+\small Independent research\\
+\small MSc Economics and Strategy, Imperial College Business School (2025--26)}
+\date{November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent \citet{wangzhao2025} report that medium- and long-term Treasuries earn unusually high returns on the trading day before Treasury's quarterly borrowing estimate. This paper rebuilds that result using only Treasury's free par yield curve and then tests it on the 12 events that followed the original sample. The replication is close, at 13.19bp against 12.62bp at 10 years and 23.50bp against 24.33bp at 30 years. Since 2024, however, the mean has been $+1.92$bp at 10 years and $-2.25$bp at 30 years, too noisy to separate zero from the original effect. Pre-announcement days cluster on the last trading days of the month, when ordinary days also earn the most, and with a separate control for each of those days the 1991--2026 gain falls from 10.5bp to 7.2bp at 10 years ($p=0.07$) and from 19.0bp to 8.0bp at 30 years ($p=0.33$). Neither estimate passes the robustness rules of a plan written before those tests were run, and neither is small enough to call absent; at the controlled size, a decisive test would need about 70 years of events. Futures agree, and Bunds do not move. Exploratory work finds that the gain sits on the events that share a day with advance GDP or the Employment Cost Index, while the 43 events with neither release earn $-5.5$bp after controls. Because that split was chosen after seeing the data, it is treated as a prediction for events from February 2027 rather than as a result. On the present evidence, the pattern does not offer a reliable trading rule.
+
+\medskip\noindent\textbf{JEL:} G12, G14, E43, H63.\quad \textbf{Keywords:} Treasury returns, refunding announcements, month-end effect, replication, announcement premium.
+\end{abstract}
+
+\section{Introduction}
+\subsection{Background and Motivation}
+Treasury publishes its marketable borrowing estimate on a Monday at 3pm New York time, two days before the quarterly refunding statement. \citet{wangzhao2025} report that the trading day before this estimate delivers a disproportionate share of annual bond returns: for 30-year bonds, an average of 24.3bp on these four days a year, over 15\% of the annual return, and an annualised Sharpe ratio above four for a strategy that holds only on those days.
+
+A result this strong raises two practical questions. The first is whether it can be reproduced without proprietary data; the second is whether it has continued since the original sample ended in 2023. Return patterns often weaken after publication \citep{mcleanpontiff2016}, so the second question is the one that matters to anyone considering trading the pattern.
+
+\subsection{Research Questions}
+This paper asks three related questions:
+\begin{enumerate}
+\item Does the pre-refunding gain replicate on free par yields, and has it persisted in the events after the original sample?
+\item How much of the gain is the known month-end rally in Treasuries, and is there a separate gain once that rally is properly controlled for?
+\item If a separate gain exists, which events carry it?
+\end{enumerate}
+Let $E_t=1$ on the trading day before a Monday borrowing estimate. The original claim is that $\mathbb{E}[r_t\mid E_t=1]>\mathbb{E}[r_t\mid E_t=0]$. The sharper claim tested here is that the gain survives the month-end pattern, that is $\beta>0$ in equation~\eqref{eq:monthend} below, so the paper tests
+\begin{equation}\label{eq:hyp}
+H_0:\ \beta=0\quad\text{against}\quad H_1:\ \beta>0,\qquad\text{and}\qquad H_0^{\text{eq}}:\ |\beta|\geq\delta\quad\text{against}\quad H_1^{\text{eq}}:\ |\beta|<\delta,
+\end{equation}
+where $\delta$ is the cost of a futures round trip. Rejecting $H_0$ would establish a separate gain, while rejecting $H_0^{\text{eq}}$ would establish that any separate gain is too small to trade.
+
+\subsection{Contributions}
+This paper makes four contributions: a replication of the result on free data with public code, so that anyone can check it; to the author's knowledge, the first test on events after the original sample, in both bonds and futures; a measure of how much of the gain is the month-end rally, using a separate control for each of the last five trading days and judged against robustness rules and an equivalence bound fixed before those tests were run; and a set of falsifiable predictions for events that have not yet happened, which is the only kind of test a reader can verify independently.
+
+\subsection{Outline}
+The remainder of this paper proceeds as follows. Section~\ref{sec:lit} reviews the literature on pre-announcement returns, month-end effects and macro releases, before Section~\ref{sec:data} describes the data. Section~\ref{sec:framework} sets out the return construction, the regressions and the rules used to judge them, and Section~\ref{sec:results} reports the main results. Section~\ref{sec:additional} contains the exploratory work, and Section~\ref{sec:conclusion} concludes and discusses the limitations of the study.
+
+\section{Literature Review}\label{sec:lit}
+\subsection{Returns Before Scheduled Announcements}
+The result belongs to a wider literature on returns earned ahead of scheduled announcements, of which the pre-FOMC drift of \citet{luccamoench2015} is the best-known example. \citet{wangzhao2025} attribute the Treasury pattern to falling uncertainty before the release rather than to information leakage. \citet{kurov2021} find that the equity pre-FOMC drift largely disappeared after 2015, which is exactly the kind of decay tested here.
+
+\subsection{Treasury Supply and the Refunding Statement}
+The result also relates to work on how Treasury supply affects risk premia \citep{greenwoodvayanos2014,mcgrane2026}, although the effect studied here arrives before the supply information is released. Closest in subject, \citet{hartleyrigon2026} measure yields in a tight window around the Wednesday statement against dealers' expectations; they find that most statements are anticipated and that few move yields by more than a basis point, which makes it all the more interesting that a gain should appear days earlier.
+
+\subsection{Month-End Effects and Macro Releases}
+Two further literatures shape the tests below. \citet{hartleyschwarz2019} tie the month-end rally to window dressing and to buying on index rebalancing dates, and they cannot reject equal last-day returns across calendar months. Separately, returns are known to be earned around scheduled macro releases \citep{savorwilson2013,faustwright2018}, and \citet{goldbergleonard2003} find that advance GDP is among the releases that move Treasury yields. \citet{wangzhao2025} control for 19 macro releases, including GDP, but not for the Employment Cost Index, which comes out at the end of the same months. This motivates the release tests in Section~\ref{sec:releases}.
+
+\section{Data}\label{sec:data}
+\subsection{Treasury Yields}
+Daily par yields for maturities from 1 to 30 years come from Treasury's public yield curve files, from 1990 to 3 November 2026. Treasury's series has no 30-year yields for part of the 2000s and no 20-year yields at the start of the sample, so those maturities have fewer events. Treasury also changed its curve method in December 2021, so these are fitted yields from two methods rather than one uniform series. The quotes behind them are taken at or near 3:30pm New York time \citep{treasurymethod}, so each day's return runs from about 3:30pm to about 3:30pm.
+
+\subsection{Announcement Dates}
+Dates from Q4 1991 to 2023 are the 129 listed in Table 1 of \citet{wangzhao2025}. The 12 dates from January 2024 to November 2026 were read from Treasury's press releases, and in all 12 the estimate came on the Monday two days before the refunding statement.
+
+\subsection{Futures}
+Daily closes for front-month Treasury futures come from Yahoo Finance, starting in 2000, and in 2010 for the Ultra bond. These are continuous series. The largest gaps between futures and cash returns fall around the 20th of March, June, September and December, when the series rolls, and therefore not on the month-ends studied here. Five-minute bars for ZN and ZB from late 2024 come from IBKR, using the contract with the most volume each day.
+
+\subsection{Auctions and Release Dates}
+The later tests use Treasury's public auction records and first-release dates from ALFRED's vintage dates. These cover advance GDP and payrolls throughout and the Employment Cost Index (ECI) from October 1996, which is why some tests start there. FOMC dates come from the Federal Reserve's calendars.
+
+\section{Methodology}\label{sec:framework}
+\subsection{Returns from Par Yields}
+The announcement date follows the original paper: the Monday borrowing estimate, not Wednesday's statement. The pre-announcement day is the last trading day before it, usually a Friday, and $E_t=1$ on that day.
+
+Daily returns approximate a constant-maturity bond. Each day holds a par bond bought at the previous day's yield $y_{t-1}$, repriced at today's yield $y_t$, plus carry over the $d_t$ calendar days elapsed. For a semiannual bond with coupon $c$ and maturity $M$ years, priced at yield $y$,
+\begin{equation}\label{eq:price}
+P(c,y,M)=\frac{c}{y}\Big[1-\Big(1+\frac{y}{2}\Big)^{-2M}\Big]+\Big(1+\frac{y}{2}\Big)^{-2M},
+\end{equation}
+and the return in basis points is
+\begin{equation}\label{eq:return}
+r_t=10^4\Big[P(y_{t-1},y_t,M)-1+y_{t-1}\frac{d_t}{365}\Big].
+\end{equation}
+A par bond has $P(y,y,M)=1$, so the return is the price change from the yield move plus carry. Roll-down is ignored, and a gap of more than seven calendar days is treated as missing.
+
+\subsection{The Raw Gain and a Weekday-Matched Test}
+The raw gain at each maturity is the mean of $r_t$ on the $n$ days with $E_t=1$. Because most of these days are Fridays, I also compare each mean with $S=20{,}000$ random sets of $n$ non-event days matched on weekday. The reported $p$-value is the share of random sets with a mean at least as high as the real one, so it is one-sided, unlike the regression $p$-values below.
+
+\subsection{Separating the Event from Month-End}
+Let $\tau_t\in\{0,1,2,3,4\}$ count the trading days left in the month, with $\tau_t=0$ on the last trading day, and pool all earlier days in one group. The main test is
+\begin{equation}\label{eq:monthend}
+r_t=\alpha+\beta E_t+\sum_{k=0}^{4}\delta_k\,\mathbb{1}\{\tau_t=k\}+\sum_{w}\theta_w\,\mathbb{1}\{\mathrm{dow}_t=w\}+\varepsilon_t,
+\end{equation}
+estimated on all trading days from Q4 1991, with HC3 standard errors \citep{mackinnonwhite1985}. The original paper's control replaces $\sum_k\delta_k\mathbb{1}\{\tau_t=k\}$ with one indicator for $\tau_t\le4$. Since \citet{hartleyschwarz2019} show that month-end gains are largest at the very end, a single indicator treats unequal days as equal and leaves part of the month-end pattern in $\beta$. The matched placebo draws random sets of non-event days matched on both weekday and $\tau_t$.
+
+For the Bund placebo, I estimate \eqref{eq:monthend} with the Bund return as the outcome, and also add $\varphi\,r^{\text{Bund}}_t$ to the US equation, so that $\beta$ measures the US gain beyond the normal link between the two markets. The 10-year yield move on the day is then split two ways: into real yield and breakeven from TIPS, $\Delta y_t=\Delta y^{\text{real}}_t+\Delta\pi^{e}_t$, and into term premium and expected short rates from the model of \citet{acm2013}, $\Delta y_t=\Delta tp_t+\Delta\bar r^{e}_t$. Each component is regressed on $E_t$ with the controls in \eqref{eq:monthend}.
+
+\subsection{Power, Evidence and Sharpe Ratios}
+With $\sigma$ the standard deviation of event-day returns, the number of events needed to detect a gain of size $\mu$ with power $1-\kappa$ in a two-sided test at level $\alpha$ is
+\begin{equation}\label{eq:power}
+n^*=\Big[\frac{(z_{1-\alpha/2}+z_{1-\kappa})\,\sigma}{\mu}\Big]^2,
+\end{equation}
+which at $\alpha=0.05$ and $1-\kappa=0.8$ sets $z_{1-\alpha/2}+z_{1-\kappa}\approx2.80$. For the 12 later events, with mean $\bar x$ and standard error $s$, the evidence ratio compares a true mean of zero with the original mean $\mu_{\text{WZ}}$ under a normal likelihood,
+\begin{equation}\label{eq:evidence}
+\Lambda=\frac{\phi(\bar x/s)}{\phi\big((\bar x-\mu_{\text{WZ}})/s\big)}=\exp\Big\{\frac{(\bar x-\mu_{\text{WZ}})^2-\bar x^2}{2s^2}\Big\},
+\end{equation}
+so that $\Lambda>1$ favours zero. Finally, the original Sharpe ratio scales the per-event mean $\bar r$ and standard deviation $\sigma$ as if the trade could be made every day, whereas a strategy that holds four days a year has
+\begin{equation}\label{eq:sharpe}
+SR_{\text{daily scaling}}=\sqrt{252}\,\frac{\bar r}{\sigma},\qquad SR_{\text{four trades}}=\sqrt{4}\,\frac{\bar r}{\sigma}.
+\end{equation}
+
+\subsection{Pre-Specified Tests and Inference}\label{sec:design}
+The replication, the later events, the FOMC split and the futures test were run before any plan existed. The tests in Section~\ref{sec:further} onwards follow \texttt{reference/test\_plan.md}, written on 3 November 2026 before any of those tests was run but after the first results were known, so the plan is one for checking those results rather than for discovering them.\footnote{The plan's first version was committed to the project's repository on 4 November 2026 (commit \texttt{a4ee5e9}), after the tests it describes had been run, and the additions dated 4 November were not part of that commit. The order of plan and result therefore rests on the author's account. Only the predictions for events from February 2027 can be checked independently, and only once the repository is public.} Later additions are dated in the plan, and anything seen before being written down is labelled exploratory and cannot be called robust, whatever it shows.
+
+A result is called robust only if it passes five rules fixed in the plan: (R1) significance at 5\% under both an analytic and a randomisation test; (R2) survival of a \citet{holm1979} correction across the plan's main tests, which orders the $m$ $p$-values and rejects $H_{(k)}$ while $p_{(k)}\le 0.05/(m-k+1)$; (R3) no change of sign and $p\le0.10$ without any one year; (R4) no change of sign without the most influential event; and (R5) a clean placebo. A claim of no effect requires equivalence in \eqref{eq:hyp}: the 90\% interval for $\beta$ must lie inside $(-\delta,\delta)$, which is the same as two one-sided tests at 5\% \citep{schuirmann1987}. Otherwise, unless a 95\% interval excludes zero, the result is inconclusive.
+
+\section{Results and Discussion}\label{sec:results}
+\subsection{The Historical Result Replicates}
+Table~\ref{tab:rep} and Figure~\ref{fig:rep} show that free par yields come very close to the original CRSP-based returns. The effect is significant against matched weekdays at every maturity from 2 years upward, and absent at 1 year.
+
+\begin{table}[htbp]\centering\small
+\caption{Pre-announcement day returns, Q4 1991 to 2023 (bp)}\label{tab:rep}
+\begin{tabular}{lrrrrrrr}\toprule
+Maturity & Events & This report & Paper & $t$-stat & Positive & Other days & Weekday $p$ \\\midrule
+\input{tables/replication.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.85\textwidth]{replication.pdf}
+\caption{Free par yields against the original CRSP returns, Q4 1991 to 2023. The two sets of means are close at every maturity except 20 years, which covers fewer events.}\label{fig:rep}
+\end{figure}
+
+The headline Sharpe ratio deserves a note. Table 7 of \citet{wangzhao2025} reports an annualised return of 30.87\% and a standard deviation of 6.86\% at 10 years, for a Sharpe ratio of 4.5. These are the mean per event scaled by 252 and the standard deviation scaled by $\sqrt{252}$, as if the trade could be repeated every day, and on my returns the same scaling gives 4.7 at 10 years and 4.3 at 30 years. However, the trade can be made only four times a year: it earns about 0.5\% a year at 10 years, and the Sharpe ratio over a year of holding it is about 0.6 at 10 years and 0.5 at 30 years, before costs. The first set of numbers is a sound measure of how strong the days are; the second is the relevant one for anyone sizing the trade.
+
+Figure~\ref{fig:path} shows how narrow the effect is: historically, the average path through the announcement window has a clear step up on the pre-announcement day. Figure~\ref{fig:cum} shows that the gains are also uneven over time, with about half of the 10-year running total earned in 2006--2015 and a much flatter line since.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.95\textwidth]{event_path.pdf}
+\caption{Average cumulative return around the Monday estimate, by period. The 2024--26 lines rest on 12 events, and their larger moves on later days are not treated as findings (Section~\ref{sec:limits}).}\label{fig:path}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.9\textwidth]{cumulative.pdf}
+\caption{Running total of 10-year returns on pre-announcement days only. The shaded area marks the period after the original sample.}\label{fig:cum}
+\end{figure}
+
+\subsection{After the Sample: No Gain, but Little Power}
+Table~\ref{tab:post} shows the 12 events from 2024 to 2026. The means are close to zero, and only 7 of the 12 events were positive at 10 and 30 years. However, the intervals are wide enough to include both zero and the original estimates, and none of the differences from the original paper reaches conventional significance.
+
+\begin{table}[htbp]\centering\small
+\caption{Pre-announcement day returns, January 2024 to November 2026 (bp)}\label{tab:post}
+\begin{tabular}{lrrcrrr}\toprule
+Maturity & Events & Mean & 95\% interval & Positive & Paper & $t$ vs paper \\\midrule
+\input{tables/after_sample.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+Table~\ref{tab:power} shows why this question will stay unresolved for some time. Detecting the original 24.33bp at 30 years with 80\% power at the 5\% level takes about 96 events at the volatility of the full sample, or about 24 years of quarterly data. The month-end analysis below shows that the relevant size is smaller still: at what is left after that control, the test takes about 70 years at 10 years and over 200 at 30 years. Logging new events will therefore not settle the question on its own.
+
+\begin{table}[htbp]\centering\small
+\caption{Events needed for 80\% power at the 5\% level}\label{tab:power}
+\begin{tabular}{llrrrr}\toprule
+Maturity & Effect size used & Effect (bp) & Std.\ dev. (bp) & Events & Years \\\midrule
+\input{tables/power.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+Figure~\ref{fig:period} and Table~\ref{tab:period} put the recent period in context. The earlier subperiods are also individually imprecise, so a weak stretch would not be unusual even if the effect were intact.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.85\textwidth]{by_period.pdf}
+\caption{Thirty-year pre-announcement returns by period, with 95\% intervals. Every subperiod is imprecise, and the most recent interval includes the original estimate.}\label{fig:period}
+\end{figure}
+
+\begin{table}[htbp]\centering\small
+\caption{Pre-announcement day returns by period (bp)}\label{tab:period}
+\begin{tabular}{llrrrrr}\toprule
+Period & Maturity & Events & Mean & Std.\ dev. & $t$-stat & Positive \\\midrule
+\input{tables/by_period.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+Figure~\ref{fig:post} shows the individual events, among which large moves dominate in both directions.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.9\textwidth]{post_events.pdf}
+\caption{Thirty-year return on each pre-announcement day since 2024, labelled by announcement month.}\label{fig:post}
+\end{figure}
+
+\begin{table}[htbp]\centering\small
+\caption{Each event after the original sample (bp)}\label{tab:events}
+\begin{tabular}{llrrr}\toprule
+Pre-announcement day & Announcement & 2Y & 10Y & 30Y \\\midrule
+\input{tables/events.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{The Strongest Subset Has Not Held Up}
+\citet{wangzhao2025} report that gains are stronger when the estimate comes soon after an FOMC decision, and Table~\ref{tab:fomc} confirms this on free data: 23.39bp at 10 years, positive 83\% of the time, against under 10bp in the other groups. If the effect were intact, this subset is where it should show most clearly.
+
+Since 2024 it has not. The six such events average $-12.1$bp at 10 years, while the four events shortly before an FOMC decision average $+25.3$bp. Allowing for uncertainty in both periods, the gap from the historical mean is 2.4 standard errors at 10 years and 2.9 at 30 years, although these are normal approximations on six events, and a $t$ distribution would be less certain. The latest event illustrates the fragility, since it alone moved the 10-year average from $-21.0$bp. This is suggestive evidence of a change, but it is one of several comparisons, and it is best read as a reason to keep watching rather than as a conclusion.
+
+\begin{table}[htbp]\centering\small
+\caption{Pre-announcement day returns by distance from an FOMC decision (bp)}\label{tab:fomc}
+\begin{tabular}{lllrrrr}\toprule
+Period & Timing of the estimate & Maturity & Events & Mean & $t$-stat & Positive \\\midrule
+\input{tables/fomc.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{In Tradable Futures}
+Table~\ref{tab:futures} repeats the test in the contracts a trader would actually use. Through 2023 the gain appears in every contract, and the gross amount per contract is well above an assumed cost of two ticks plus \$5 in commission. Since 2024 the averages have been close to zero with mixed signs: slightly positive in the 5-year and 10-year contracts and negative in the other three, with no $t$-statistic above 0.4 in absolute terms and no contract's gross result covering its cost. Futures returns exclude carry and track shorter bonds than the 30-year benchmark, so they run below the bond returns above. One contract's result on any one day is also small against normal daily moves, so this is not an income strategy even at its historical size.
+
+\begin{table}[htbp]\centering\small
+\caption{Pre-announcement day returns in front-month Treasury futures}\label{tab:futures}
+\begin{tabular}{llrrrrrr}\toprule
+Contract & Period & Events & Mean (bp) & $t$-stat & Positive & Gross \$ & Cost \$ \\\midrule
+\input{tables/futures.tex}
+\bottomrule\end{tabular}
+\par\smallskip\raggedright\footnotesize Gross \$ is the average result per contract before costs. Contract specifications are the standard CME terms.
+\end{table}
+
+\subsection{How Much of the Gain Is Month-End?}\label{sec:further}
+\citet{wangzhao2025} note that these days tend to fall at month-end, and they control for a single indicator for the last five trading days. That leaves a positive and significant gain at most maturities, 9.40bp at 10 years and 14.78bp at 30 years, the latter at the 10\% level. The same control on my data for their sample gives 9.9bp and 12.7bp, so the two sets of returns agree.
+
+A single indicator, however, treats those five days as alike, and they are not. Figure~\ref{fig:monthend} shows ordinary days earning 10.6bp at 10 years on the last trading day of the month, then 6.1bp, 3.8bp, 0.7bp and 4.3bp on the days before it, while pre-announcement days are bunched at the same end, with 60 of 141 on the last day and 100 in the last three. Table~\ref{tab:monthend} therefore replaces the single indicator with one for each day. Over 1991--2026, the 10-year gain falls from 10.5bp without controls to 7.2bp ($p=0.07$), with a 95\% interval of $-0.5$ to $+14.9$bp, and the 30-year gain falls from 19.0bp to 8.0bp ($p=0.33$), with an interval of $-8.0$ to $+24.0$bp. Both intervals include zero as well as the original estimates. The appropriate reading is therefore not that the separate gain is zero, but that the data cannot establish it once month-end is properly controlled for.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.95\textwidth]{month_end.pdf}
+\caption{Mean return by distance from month-end, 1991--2026, with 95\% intervals. Ordinary days also earn the most at the very end of the month, where pre-announcement days are concentrated.}\label{fig:monthend}
+\end{figure}
+
+\begin{table}[htbp]\centering\small
+\caption{Pre-announcement gain as month-end controls are added, 1991--2026 (bp)}\label{tab:monthend}
+\begin{tabular}{lrrrrrr}\toprule
+ & \multicolumn{3}{c}{10 years} & \multicolumn{3}{c}{30 years} \\
+Controls & Gain & s.e. & $p$ & Gain & s.e. & $p$ \\\midrule
+\input{tables/month_end.tex}
+\bottomrule\end{tabular}
+\par\smallskip\raggedright\footnotesize Weekday effects are included in every row below the first. HC3 standard errors.
+\end{table}
+
+Table~\ref{tab:split} splits the events by position. In the last three days of the month, pre-announcement days earn 17.9bp at 10 years against 6.7bp on ordinary days, an excess of 8.1bp that is not significant ($p=0.14$). Earlier in the month, the 41 events average $-1.7$bp, with no excess at all. Against random days matched on weekday and distance from month-end, the 10-year mean of 12.2bp compares with 8.2bp ($p=0.13$), and the 30-year mean of 21.0bp with 17.4bp ($p=0.32$).
+
+\begin{table}[htbp]\centering\small
+\caption{Pre-announcement days against ordinary days in the same position, 1991--2026 (bp)}\label{tab:split}
+\begin{tabular}{llrrrrrr}\toprule
+Position & Maturity & Events & Mean & Ordinary & Excess & s.e. & $p$ \\\midrule
+\input{tables/month_split.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+Futures give a second check, since they use traded prices rather than the fitted yield curve, although the two track the same market. Table~\ref{tab:futcheck} shows the same pattern from 2000: the control cuts each estimate by about 40\% to 55\%, none remains significant, and in the 10-year contract and longer the events away from month-end average below zero.
+
+\begin{table}[htbp]\centering\small
+\caption{Month-end control in futures prices, from 2000 (bp)}\label{tab:futcheck}
+\begin{tabular}{lrrrrrrr}\toprule
+Contract & Events & Raw & $p$ & Controlled & s.e. & $p$ & Away from month-end \\\midrule
+\input{tables/futures_check.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+One subset stands out, although this check was not in the plan and should be read as exploratory. Events soon after an FOMC decision keep a controlled gain of 16.6bp at 10 years over 1991--2023 ($p<0.01$), even though 83\% of them fall in the last three days of the month, while the other two groups fall to 5.5bp and 3.9bp, neither significant. Since 2024, the six post-FOMC events show $-10.8$bp ($p=0.51$). If a separate effect exists, this is where to look for it.
+
+\subsection{When the Gains Arrive}\label{sec:intraday}
+The Bloomberg index resets at the close of the last business day, and US bonds are generally priced for it at 4pm New York time \citep{bloombergmethod}. Buying for the rebalance can therefore fall late in the session, and a gain that arrives earlier would not look like month-end. Table~\ref{tab:intraday} uses five-minute futures bars from late 2024, which IBKR provides for free; with nine events it can only describe them, and the windows were fixed in the plan before these data were seen. Across the whole day, the nine pre-announcement days earned about nothing in ZN (0.2bp) and lost in ZB ($-7.2$bp), in line with the flat recent record. What gain there is comes late, between 15:00 and 17:00 New York time, at 5.3bp in ZN (s.e.\ 2.8) and 7.8bp in ZB (s.e.\ 5.5), and the morning is negative. That window straddles the index's pricing time, so the timing is compatible with a month-end flow, but nine events cannot separate it from noise. Par yields are taken at about 3:30pm, so part of this window also falls into the next day's par-yield return, and none of this replaces the longer test called for in the conclusion.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Futures returns by time of day, New York time (bp, s.e. in brackets)}\label{tab:intraday}
+\resizebox{\textwidth}{!}{\begin{tabular}{llrrrrr}\toprule
+Contract & Days & Number & 17:00 to 08:20 & 08:20 to 12:00 & 12:00 to 15:00 & 15:00 to 17:00 \\\midrule
+\input{tables/intraday.tex}
+\bottomrule\end{tabular}}
+\end{table}
+
+\subsection{Is the Gain Absent, or Just Hard to See?}\label{sec:noeffect}
+The robustness rules can show that an effect exists but not that it is absent, so the plan adds a test for absence: a 90\% interval inside a stated bound, equivalent to two one-sided tests at 5\% \citep{schuirmann1987}. The bound is the cost of one futures round trip as a share of the contract's price. Table~\ref{tab:noeffect} shows that the controlled gain is neither inside the bound nor clearly different from zero, so the result is inconclusive, and it would be wrong to read this paper as showing that there is no separate gain.
+
+\begin{table}[htbp]\centering\small
+\caption{Controlled gain against the cost bound, 1991--2026 (bp)}\label{tab:noeffect}
+\begin{tabular}{lrcrl}\toprule
+Maturity & Estimate & 90\% interval & Bound & Result \\\midrule
+\input{tables/no_effect.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Bunds, Real Yields and Implied Volatility}
+Germany has no comparable event on these days, so Bunds serve as a placebo. Table~\ref{tab:bund} shows that they do not move, on the day or the next day, after the same controls. The 10-year US gain beyond the normal link to Bunds is 7.2bp ($p=0.06$), and at 30 years it is 4.6bp ($p=0.60$), so whatever is left looks specific to the US, but it is small and imprecise.
+
+\begin{table}[htbp]\centering\small
+\caption{Bund placebo, 1997--2026 (bp of return)}\label{tab:bund}
+\begin{tabular}{lrrrr}\toprule
+Test & Coefficient & s.e. & $p$ & Days \\\midrule
+\input{tables/bund.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+Table~\ref{tab:decomp} shows what moves in the 10-year yield. With the month-end controls, it falls by about 1bp on the day; almost all of that is real yield rather than breakeven, and most of it is term premium rather than expected rates. This agrees with the term premium result of \citet{wangzhao2025} and adds that inflation compensation is not involved, although no component is individually significant at 5\%.
+
+\begin{table}[htbp]\centering\small
+\caption{Change in the 10-year yield on the pre-announcement day, with month-end controls (bp)}\label{tab:decomp}
+\begin{tabular}{lrrr}\toprule
+Component & Change & s.e. & $p$ \\\midrule
+\input{tables/decomposition.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+\citet{wangzhao2025} attribute the gain to falling uncertainty, and I find less support for that once month-end is controlled for. MOVE, an index of Treasury implied volatility, changes by $+0.2$ on the pre-announcement day ($p=0.57$). A rise in MOVE over the prior week goes with a larger gain, as they report, but only at the 10\% level ($p=0.09$), and the sign is reversed in the 12 events since 2024, though not significantly.
+
+\begin{table}[htbp]\centering\small
+\caption{Main tests against the plan's multiple-testing correction, 1991--2026 (bp)}\label{tab:verdicts}
+\begin{tabular}{llrrr}\toprule
+Hypothesis & Maturity & Estimate & $p$ & Holm $p$ \\\midrule
+\input{tables/verdicts.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+By the plan's rules, neither gain is robust (Table~\ref{tab:verdicts}). At 10 years, the controlled estimate misses 5\% on both the analytic and the matched test and does not survive the Holm correction. Dropping 2011, its largest gain, or any other year leaves it positive, at 5.6bp or more, but the $p$-value rises to as much as 0.15. The placebo is clean. Nor do the later events settle the matter: they are 1.8 times as likely under a true 10-year mean of zero as under the original mean, and 2.9 times as likely at 30 years, which is only weak evidence.
+
+\subsection{The Latest Event}
+Treasury published its latest estimate on Monday 2 November 2026 \citep{treasury2026}, ahead of the refunding statement on 4 November. The preceding session, 30 October, returned about $+10.7$bp at 2 years, $+32.6$bp at 10 years and $+16.4$bp at 30 years, and it is included in the tables above. Because the FOMC met on 27--28 October, this event belongs to the post-FOMC group, and it is that group's largest 10-year gain since 2024. This one event moved the 10-year average since 2024 from $-0.88$bp to $+1.92$bp, which shows how little these averages can yet support.
+
+\section{Additional Tests}\label{sec:additional}
+This section collects the exploratory work. Each test was either seen in a rough form before being written down or added to the plan after the main results were known, so none of it can be called robust, and each is reported as a lead for new data.
+
+\subsection{Separating the Event from Month-End}\label{sec:grid}
+The controls so far use one month-end pattern for all months, but months differ. Table~\ref{tab:ordinary} shows that the last day of January, April, July and October earns far more on ordinary days than the last day of March, June, September and December. Table~\ref{tab:groups} makes the controls specific to each group of months and each calendar month: the 10-year gain moves little, to about 7bp, and the 30-year gain falls to about 5bp, with $p$-values of 0.11 and above.
+
+\begin{table}[htbp]\centering\small
+\caption{Mean return on ordinary days near month-end, by group of months (bp)}\label{tab:ordinary}
+\begin{tabular}{lrrrrrr}\toprule
+ & \multicolumn{3}{c}{10 years} & \multicolumn{3}{c}{30 years} \\
+Months & Last day & One before & Two before & Last day & One before & Two before \\\midrule
+\input{tables/month_ordinary.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\caption{Gain with month-end controls of increasing detail, 1991--2026 (bp)}\label{tab:groups}
+\begin{tabular}{lrrrrrr}\toprule
+ & \multicolumn{3}{c}{10 years} & \multicolumn{3}{c}{30 years} \\
+Month-end control & Gain & s.e. & $p$ & Gain & s.e. & $p$ \\\midrule
+\input{tables/month_groups.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+Those ordinary days, however, are not clean controls. Of the 141 last trading days in these four months, 139 fall within four trading days of the estimate, and 99 of the 102 Fridays in their last three days are pre-announcement days, so calendar dummies cannot separate the two stories in those months. What does separate them is that the same position in the month falls at different distances from the estimate in different years. Table~\ref{tab:grid} exploits this by comparing pre-announcement days with the other days of the eight-day window around the estimate that fall in the same position.
+
+On the last trading day, pre-announcement days earn about the same as the rest of that window: 20.1bp against 17.8bp at 10 years, and 35.5bp against 38.1bp at 30 years. For the 60 events on that day, then, nothing beyond the month-end pattern can be seen. A difference appears only one or two days before the last day, where 40 events earn 14.7bp against 0.2bp at 10 years ($t=2.0$), with the same pattern at 30 years ($t=1.9$), and further from month-end there is none. This is one cut among many, and the largest single cell in the window is a different one: when the Wednesday statement falls on the last day of the month, the 18 such days average 39.4bp at 10 years. The plan therefore records the one-or-two-days-before pattern as a prediction, to be tested on new events only.
+
+\begin{table}[htbp]\centering\small
+\caption{Pre-announcement days against other days of the window in the same position (bp)}\label{tab:grid}
+\begin{tabular}{llrrrrrr}\toprule
+Maturity & Position in month & Events & Mean & Other days & Mean & Difference & $t$ \\\midrule
+\input{tables/grid.tex}
+\bottomrule\end{tabular}
+\par\smallskip\raggedright\footnotesize The window is the four trading days before the Monday estimate to three after it, and the $t$-statistics treat days as independent.
+\end{table}
+
+\subsection{Does the Size of Index Buying Explain Month-End?}\label{sec:flow}
+This test and the next follow a literature check and were added to the plan on 4 November 2026, before they were run; since they come after the earlier results, they are exploratory under the plan's rules.
+
+If month-end gains come from buying for the index rebalance, they should be largest when the most duration enters the index. A dealer note puts the index extension at about 0.11 to 0.12 years in refunding months and 0.06 to 0.07 in others \citep{itc2019}. Exact figures are not free, so I use a proxy: the par amount of new notes and bonds settling in the month, times years to maturity, against its trailing 12-month average. Table~\ref{tab:flowgroups} shows that the proxy behaves as it should, at 1.57 in February, May, August and November against about 0.8 otherwise.
+
+Returns, however, do not follow it. The last trading day earns more in January, April, July and October, when the proxy is lowest, than in the refunding months, when it is highest, so the predicted ordering fails ($p=0.86$ at 10 years and 0.75 at 30 years, one-sided). In months with no event, the proxy does not predict the last-day return either (Table~\ref{tab:flowslope}). The proxy is rough and leaves out securities leaving the index, so this does not rule out a flow story, and refunding months do beat March, June, September and December. Nevertheless, the size of index buying does not account for why the months around these events earn the most.
+
+\begin{table}[htbp]\centering\small
+\caption{Duration added and mean last-day return by group of months, 1991--2026 (bp)}\label{tab:flowgroups}
+\begin{tabular}{lrrrr}\toprule
+Months & Months in sample & Duration added & 10Y last day & 30Y last day \\\midrule
+\input{tables/flow_groups.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\caption{Last-day return on duration added, months with no event (bp per unit)}\label{tab:flowslope}
+\begin{tabular}{llrrrr}\toprule
+Maturity & Sample & Months & Slope & s.e. & One-sided $p$ \\\midrule
+\input{tables/flow_slope.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+A related concern is that the controls absorb part of the event, because they use days in the same months as the events. Taking the position-in-month pattern only from months with no event gives 6.7bp at 10 years ($p=0.10$) and 7.5bp at 30 years ($p=0.37$), close to the other controls, so the estimate does not depend on this choice.
+
+\subsection{Which Events Carry the Gain?}\label{sec:releases}
+Pre-announcement days are usually the last Friday or so of January, April, July and October, which is when advance GDP and the ECI are released. Of the 141 events, 41\% share a day with advance GDP and 32\% with the ECI, against about 1\% of other days, and no earlier table allows for this. Adding indicators for those releases, payrolls and FOMC days takes the controlled gain since October 1996 from 6.1bp to 4.1bp at 10 years and from 4.5bp to $-3.6$bp at 30 years (Table~\ref{tab:macro}).
+
+\begin{table}[htbp]\centering\small
+\caption{Pre-announcement gain as release days are added to the month-end controls (bp)}\label{tab:macro}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrr}\toprule
+ & \multicolumn{3}{c}{10 years} & \multicolumn{3}{c}{30 years} \\
+Controls & Gain & s.e. & $p$ & Gain & s.e. & $p$ \\\midrule
+\input{tables/macro_control.tex}
+\bottomrule\end{tabular}}
+\end{table}
+
+The average hides a sharper split, which I examined only after seeing the first of these numbers. Table~\ref{tab:split2} separates events that share a day with advance GDP or the ECI from those with no such release. At 10 years the first group gains 12.2bp after controls and the second $-5.5$bp. The second group's 95\% interval, $-16.4$ to $+5.3$bp, excludes both the original raw 12.62bp and the controlled 9.40bp, and at 30 years its interval, $-41.5$ to $+5.2$bp, also excludes the original 24.33bp and 14.78bp.
+
+These intervals must be read with two cautions. First, they are conditional on a split chosen after seeing the data, so their nominal coverage does not hold: of the many ways the events could have been divided, the one reported was picked because it separated them, and a search of that kind finds apparent gaps even when none exists. Second, an interval for one group that excludes the original estimate is not evidence against the original paper, whose estimate is an average over both groups. With a share $s$ of events in the first group,
+\begin{equation}\label{eq:mix}
+\bar r=s\,\bar r_{\text{with}}+(1-s)\,\bar r_{\text{without}},
+\end{equation}
+so when one group sits above the average the other must sit below it. The informative statistic is the difference between the groups. Its permutation $p$-value of 0.01 below allows for the random assignment of labels but not for the search over splits: if $K$ comparable splits had been considered, a Bonferroni bound would put it at $\min(1,\,0.01K)$, which is 0.05 at $K=5$. For both reasons the split is a hypothesis for new events, which is how the plan records it.
+
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Gain on events with and without advance GDP or the ECI on the same day (bp, s.e. in brackets)}\label{tab:split2}
+\resizebox{\textwidth}{!}{\begin{tabular}{llrrrrrr}\toprule
+Return & Period & Events with & Gain & Events without & Gain & Difference & $p$ \\\midrule
+\input{tables/release_split.tex}
+\bottomrule\end{tabular}}
+\par\smallskip\raggedright\footnotesize Month-end position, weekday and release-day controls in the longer samples. Month-end position and weekday only in the futures rows for 2024--26, which have too few release days. Events that share a day only with payrolls are kept apart and not shown.
+\end{table}
+
+With that caveat, the gap is not the work of a few days. In futures, which use traded prices rather than the fitted curve, it is 15.8bp in ZN and 28.8bp in ZB, both with $p=0.04$. Using each event's return beyond what the controls predict, reassigning the two labels at random 20,000 times gives $p=0.01$ at 10 years and $p=0.02$ at 30 years. Dropping any one year leaves the 10-year gap between 17.7bp and 23.8bp, and dropping the five largest events still leaves 15.2bp. At 10 years the medians tell the same story, at 18.8bp against 1.1bp, as do the shares of positive days, at 74\% against 56\%.
+
+Table~\ref{tab:types} and Figure~\ref{fig:types} show where the gain sits. Twenty events have both releases on the same day, and they average 41.3bp at 10 years. This is not simply a return to release days: days with both releases that are not events average 3.2bp at 10 years across 15 days, and days with advance GDP that are not events show nothing. Non-event ECI days earn 12.6bp raw at 10 years, about the same as events with the ECI alone at 13.3bp, so the ECI on its own does not set events apart.
+
+\begin{table}[htbp]\centering\small
+\caption{Return by the release sharing the day, from October 1996 (bp)}\label{tab:types}
+\begin{tabular}{lrrrrrr}\toprule
+ & \multicolumn{3}{c}{10 years} & \multicolumn{3}{c}{30 years} \\
+Group & Days & Raw & Gain (s.e.) & Days & Raw & Gain (s.e.) \\\midrule
+\input{tables/release_types.tex}
+\bottomrule\end{tabular}
+\par\smallskip\raggedright\footnotesize Gain is after month-end position, weekday and release-day controls. For non-event rows it is the release day's own coefficient.
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.95\textwidth]{release_types.pdf}
+\caption{Gain by the release sharing the day, from October 1996, with 95\% intervals. Orange circles mark pre-announcement days and open dark blue squares mark release days with no event. Only events sharing a day with both releases stand clearly above zero.}\label{fig:types}
+\end{figure}
+
+The split also bears on two earlier findings. First, the original paper's strongest group, soon after an FOMC decision, looks different in this light: Table~\ref{tab:fomccross} shows events with GDP or the ECI earning 15bp to 26bp at 10 years in all three FOMC groups, and events without them earning about $-3$bp to $-1$bp in all three. The release split therefore separates events better than distance from the FOMC does.
+
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Raw return by distance from the FOMC and by release on the same day, from October 1996 (bp, s.e. in brackets)}\label{tab:fomccross}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrrrr}\toprule
+ & \multicolumn{4}{c}{10 years} & \multicolumn{4}{c}{30 years} \\
+ & \multicolumn{2}{c}{With GDP or ECI} & \multicolumn{2}{c}{Neither} & \multicolumn{2}{c}{With GDP or ECI} & \multicolumn{2}{c}{Neither} \\
+Timing & $n$ & Mean & $n$ & Mean & $n$ & Mean & $n$ & Mean \\\midrule
+\input{tables/fomc_cross.tex}
+\bottomrule\end{tabular}}
+\end{table}
+
+Second, it may bear on the fade since 2024. Only 3 of the 12 recent events share a day with these releases, against 73 of 109 from October 1996 to 2023, and applying the earlier group means to the recent mix predicts 1.2bp at 10 years and $-2.2$bp at 30 years, very close to the 1.92bp and $-2.25$bp observed. I would not lean on this, however: within the two groups the recent signs are reversed, on just 3 and 9 events, so the close match in the averages is partly luck.
+
+Why the gain should sit on these days remains open. It could be a premium for bearing the risk of two large releases before Treasury's estimate, or a run of favourable surprises in a period of falling yields; testing the second requires consensus forecasts, which are not free. It is also one split among many, chosen after seeing a result, so it does not meet the plan's rules. From February 2027 I will log whether each event shares a day with advance GDP or the ECI, and the prediction is that events that do will earn more than events that do not.
+
+\subsection{Synthesis}
+Table~\ref{tab:register} summarises the main results and the status under which each was obtained. The replication is close and the post-sample record is flat, but the pre-specified month-end test leaves the separate gain unresolved rather than absent, and the more striking patterns, the grid and the release split, are exploratory and carried forward as predictions.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Summary of the main results and their status}\label{tab:register}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.46\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}}\toprule
+Result & Status & Verdict \\\midrule
+Raw gain replicates on free par yields (Table~\ref{tab:rep}) & Replication & Close to the original \\
+No clear gain since 2024 (Table~\ref{tab:post}) & Before the plan & Not significant; low power \\
+Post-FOMC subset has not held up (Table~\ref{tab:fomc}) & Before the plan & Suggestive \\
+Gain after a control for each month-end day (Table~\ref{tab:monthend}) & Pre-specified & Fails R1 and R2 \\
+Gain absent, within a cost bound (Table~\ref{tab:noeffect}) & Pre-specified & Inconclusive \\
+Bunds do not move (Table~\ref{tab:bund}) & Pre-specified & Clean placebo \\
+Separate gain one or two days before month-end (Table~\ref{tab:grid}) & Exploratory & Prediction from Feb 2027 \\
+Index buying explains which months earn most (Table~\ref{tab:flowslope}) & Exploratory, planned before running & Not supported \\
+Gain sits on GDP and ECI days (Table~\ref{tab:split2}) & Exploratory, chosen after seeing data & Prediction from Feb 2027 \\
+\bottomrule\end{tabular}
+\end{table}
+
+\section{Conclusions and Recommendations}\label{sec:conclusion}
+This paper asked whether the pre-refunding gain documented by \citet{wangzhao2025} replicates on free data, whether it has persisted since the original sample, and how much of it is the month-end rally in Treasuries.
+
+The raw gain replicates closely on free public data, but about a third of it at 10 years and more than half at 30 years overlaps with the month-end rally that \citet{hartleyschwarz2019} document. A separate gain can be neither established nor ruled out: the intervals include both zero and the original estimates, and the test for absence is also inconclusive. Bunds do not move on these days, so what is left looks specific to the US, but it is small. Since 2024 it has not clearly appeared, and more events alone will not settle the question, since at the controlled size a decisive test would take decades. Anyone trading the pattern on this evidence is largely holding a month-end position, and that exposure can be taken every month rather than four times a year.
+
+The most interesting pattern came last. The gain sits on the events that share a day with advance GDP or the ECI, while events with no such release earn nothing. This holds in par yields and futures and is not the work of a few days, but the split was chosen after looking at the data, so its intervals and $p$-values overstate the evidence, and it is a prediction rather than a finding. If it holds, the result is less a general pre-refunding effect than a pattern on a particular kind of busy day, and one that has become rarer since 2024.
+
+\subsection{Limitations}\label{sec:limits}
+Several limitations qualify these conclusions. The most basic concerns the returns themselves: par-yield returns ignore roll-down and only approximate CRSP returns, the 20-year estimate of 22.91bp against 19.88bp covers fewer events, and because the 30-year series has a gap in the 2000s, the 30-year sample has fewer events than the original paper's. Futures start only in 2000 and are continuous contracts, and all results are before transaction costs and financing.
+
+The design also has a structural limit. The month-end tests cannot fully separate a true month-end effect from an effect of the announcement that happens only at month-end, because nearly all month-ends in these months fall inside the announcement window; Section~\ref{sec:grid} uses what variation there is. With 12 post-sample events, one large move changes the average materially, and the test cannot separate a decaying effect from a period of unusually large fiscal and rate shocks. Larger average moves also appear on other days around the 2024--26 announcements in \texttt{results/event\_window.csv}, but with so few events and many possible windows I do not treat these as findings.
+
+Finally, the exploratory tests rest on cruder inputs. ECI dates start in October 1996, so the release tests leave out the first 20 events, and they use release dates only, with no measure of whether the news was good or bad; one or two dates may also be misdated around government shutdowns, when releases were delayed. The duration proxy uses amounts offered, with no adjustment for Federal Reserve holdings or for securities leaving the index.
+
+\subsection{Directions for Future Research}
+The useful next steps are sharper tests rather than a longer wait. Three predictions are now logged for new events from February 2027: that events sharing a day with advance GDP or the ECI earn more than others, that any separate gain sits one or two days before the last trading day, and that the post-FOMC group stays strongest. Consensus forecasts would show whether the release days reflect surprises or a premium, and longer intraday data would show whether gains on these days arrive at different times from ordinary month-ends.
+
+\begin{thebibliography}{99}
+\bibitem[Adrian et~al.(2013)]{acm2013} Adrian, T., Crump, R. K. and Moench, E. (2013). Pricing the term structure with linear regressions. \emph{Journal of Financial Economics}, 110(1), 110--138.
+\bibitem[Bloomberg(2026)]{bloombergmethod} Bloomberg (2026). Fixed income index methodology, 8 January 2026. \url{https://data.bloomberglp.com/professional/sites/10/Bloomberg-Index-Publications-Fixed-Income-Index-Methodology.pdf}.
+\bibitem[Faust and Wright(2018)]{faustwright2018} Faust, J. and Wright, J. H. (2018). Risk premia in the 8:30 economy. \emph{Quarterly Journal of Finance}, 8(3).
+\bibitem[Goldberg and Leonard(2003)]{goldbergleonard2003} Goldberg, L. S. and Leonard, D. (2003). What moves sovereign bond markets? The effects of economic news on U.S. and German yields. Federal Reserve Bank of New York, \emph{Current Issues in Economics and Finance}, 9(9).
+\bibitem[Greenwood and Vayanos(2014)]{greenwoodvayanos2014} Greenwood, R. and Vayanos, D. (2014). Bond supply and excess bond returns. \emph{Review of Financial Studies}, 27(3), 663--713.
+\bibitem[Hartley and Schwarz(2019)]{hartleyschwarz2019} Hartley, J. and Schwarz, K. (2019). Predictable end-of-month Treasury returns. Rodney L. White Center for Financial Research Working Paper 17-19.
+\bibitem[Hartley and Rigon(2026)]{hartleyrigon2026} Hartley, J. S. and Rigon, L. (2026). Does government debt management matter? High-frequency identification from U.S. Treasury quarterly refunding announcements. Hoover Institution Economics Working Paper 26112.
+\bibitem[Holm(1979)]{holm1979} Holm, S. (1979). A simple sequentially rejective multiple test procedure. \emph{Scandinavian Journal of Statistics}, 6(2), 65--70.
+\bibitem[ITC Markets(2019)]{itc2019} ITC Markets (2019). EGB, gilt and UST month end extensions, 17 October 2019. \url{https://www.itcmarkets.com/itc-egb-gilt-and-ust-month-end-extensions/}.
+\bibitem[Kurov et al.(2021)]{kurov2021} Kurov, A., Wolfe, M. H. and Gilbert, T. (2021). The disappearing pre-FOMC announcement drift. \emph{Finance Research Letters}, 40, 101781.
+\bibitem[Lucca and Moench(2015)]{luccamoench2015} Lucca, D. O. and Moench, E. (2015). The pre-FOMC announcement drift. \emph{Journal of Finance}, 70(1), 329--371.
+\bibitem[MacKinnon and White(1985)]{mackinnonwhite1985} MacKinnon, J. G. and White, H. (1985). Some heteroskedasticity-consistent covariance matrix estimators with improved finite sample properties. \emph{Journal of Econometrics}, 29(3), 305--325.
+\bibitem[McGrane(2026)]{mcgrane2026} McGrane, M. (2026). Treasury duration supply and term premiums. Congressional Budget Office Working Paper 2026-11.
+\bibitem[McLean and Pontiff(2016)]{mcleanpontiff2016} McLean, R. D. and Pontiff, J. (2016). Does academic research destroy stock return predictability? \emph{Journal of Finance}, 71(1), 5--32.
+\bibitem[Savor and Wilson(2013)]{savorwilson2013} Savor, P. and Wilson, M. (2013). How much do investors care about macroeconomic risk? Evidence from scheduled economic announcements. \emph{Journal of Financial and Quantitative Analysis}, 48(2), 343--375.
+\bibitem[Schuirmann(1987)]{schuirmann1987} Schuirmann, D. J. (1987). A comparison of the two one-sided tests procedure and the power approach for assessing the equivalence of average bioavailability. \emph{Journal of Pharmacokinetics and Biopharmaceutics}, 15(6), 657--680.
+\bibitem[Treasury(2026)]{treasury2026} U.S. Department of the Treasury (2026). Treasury announces marketable borrowing estimates. Press release, 2 November 2026. \url{https://home.treasury.gov/news/press-releases/sb0675}.
+\bibitem[Treasury(n.d.)]{treasurymethod} U.S. Department of the Treasury. Treasury yield curve methodology. \url{https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics/treasury-yield-curve-methodology}.
+\bibitem[Wang and Zhao(2025)]{wangzhao2025} Wang, C. and Zhao, K. (2025). Pre-refunding announcement gains in U.S. Treasurys. SocArXiv working paper, version 2, posted 17 July 2025. \url{https://doi.org/10.31235/osf.io/xucf8}.
+\end{thebibliography}
+
+\appendix
+\section{Reproducing the Results}
+The code runs on free data, and random draws use a fixed seed. Results are written to \texttt{results/}, and the announcement dates and their sources are in \texttt{reference/}. The intraday futures check additionally needs IBKR data, which cannot be redistributed.
+
+\begin{minipage}{\textwidth}
+\begin{verbatim}
+pip install -r requirements.txt
+python run_all.py
+python -m pytest tests
+\end{verbatim}
+\end{minipage}
+\end{document}

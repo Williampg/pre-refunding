@@ -1,0 +1,9 @@
+tenor,position,pre_n,pre_mean_bp,other_n,other_mean_bp,difference_bp,se,t
+10 Yr,Earlier in month,9,-12.7667,486,1.371,-14.1377,14.5375,-0.9725
+10 Yr,Last day of month,60,20.0539,80,17.7916,2.2623,7.8268,0.289
+10 Yr,One or two days before,40,14.7279,243,0.2086,14.5193,7.1341,2.0352
+10 Yr,Three or four days before,32,1.4661,176,0.6178,0.8483,6.7282,0.1261
+30 Yr,Earlier in month,9,-23.3469,430,1.8002,-25.1471,24.0627,-1.0451
+30 Yr,Last day of month,52,35.5437,72,38.1217,-2.5781,17.3583,-0.1485
+30 Yr,One or two days before,36,28.9548,215,0.0383,28.9165,14.9859,1.9296
+30 Yr,Three or four days before,28,-1.8599,156,1.108,-2.9679,14.1838,-0.2092

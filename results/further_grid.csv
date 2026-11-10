@@ -1,0 +1,57 @@
+tenor,position,offset,n,mean_bp,se
+10 Yr,Earlier in month,-4,54,1.5668,4.7787
+10 Yr,Earlier in month,-3,34,-5.1081,5.3198
+10 Yr,Earlier in month,-2,16,4.1376,14.4528
+10 Yr,Earlier in month,-1,9,-12.7667,14.4023
+10 Yr,Earlier in month,0,66,-8.4113,5.1195
+10 Yr,Earlier in month,1,86,3.0894,5.2747
+10 Yr,Earlier in month,2,106,-1.0383,3.5773
+10 Yr,Earlier in month,3,124,8.7799,4.4703
+10 Yr,Last day of month,-2,7,14.5325,14.9519
+10 Yr,Last day of month,-1,60,20.0539,6.2196
+10 Yr,Last day of month,0,20,7.6622,10.2683
+10 Yr,Last day of month,1,21,10.6713,6.1348
+10 Yr,Last day of month,2,18,39.3914,9.8443
+10 Yr,Last day of month,3,14,16.8009,14.8719
+10 Yr,One or two days before,-4,7,-0.0202,12.7343
+10 Yr,One or two days before,-3,67,-10.8204,5.1234
+10 Yr,One or two days before,-2,80,-0.6036,5.5733
+10 Yr,One or two days before,-1,40,14.7279,6.5201
+10 Yr,One or two days before,0,39,1.4869,6.0717
+10 Yr,One or two days before,1,32,17.4784,9.3137
+10 Yr,One or two days before,2,16,6.4781,9.9898
+10 Yr,One or two days before,3,2,51.5688,2.5087
+10 Yr,Three or four days before,-4,80,2.6018,5.139
+10 Yr,Three or four days before,-3,40,-7.594,6.4442
+10 Yr,Three or four days before,-2,38,2.555,6.643
+10 Yr,Three or four days before,-1,32,1.4661,5.8474
+10 Yr,Three or four days before,0,16,4.8207,10.2152
+10 Yr,Three or four days before,1,2,15.0606,65.5607
+30 Yr,Earlier in month,-4,48,2.2118,9.2392
+30 Yr,Earlier in month,-3,30,-12.9963,12.2258
+30 Yr,Earlier in month,-2,14,9.7918,23.4179
+30 Yr,Earlier in month,-1,9,-23.3469,23.6474
+30 Yr,Earlier in month,0,58,-15.9195,11.9309
+30 Yr,Earlier in month,1,76,3.8272,12.2464
+30 Yr,Earlier in month,2,94,-4.1708,8.8256
+30 Yr,Earlier in month,3,110,17.6841,9.9255
+30 Yr,Last day of month,-2,7,18.3345,32.0331
+30 Yr,Last day of month,-1,52,35.5437,13.0635
+30 Yr,Last day of month,0,18,21.9941,25.973
+30 Yr,Last day of month,1,19,22.7963,12.0459
+30 Yr,Last day of month,2,16,74.6237,33.0163
+30 Yr,Last day of month,3,12,49.4517,23.1275
+30 Yr,One or two days before,-4,7,-1.5081,33.0344
+30 Yr,One or two days before,-3,59,-16.9029,11.8812
+30 Yr,One or two days before,-2,70,-5.4425,11.7885
+30 Yr,One or two days before,-1,36,28.9548,13.7356
+30 Yr,One or two days before,0,35,9.8895,10.6768
+30 Yr,One or two days before,1,28,33.7652,16.3321
+30 Yr,One or two days before,2,14,-2.8837,20.8126
+30 Yr,One or two days before,3,2,72.9185,10.3245
+30 Yr,Three or four days before,-4,70,9.3624,10.7904
+30 Yr,Three or four days before,-3,36,-19.2959,12.3907
+30 Yr,Three or four days before,-2,34,1.5922,11.7221
+30 Yr,Three or four days before,-1,28,-1.8599,12.6554
+30 Yr,Three or four days before,0,14,10.3858,15.8724
+30 Yr,Three or four days before,1,2,6.2982,71.6797

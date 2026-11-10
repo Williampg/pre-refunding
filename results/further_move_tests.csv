@@ -1,0 +1,10 @@
+test,sample,tenor,coef_bp,se,p,n
+Change in MOVE on the pre-day,1991-2026,MOVE,0.2074,0.3628,0.5676,5993
+Change in MOVE over the prior week,1991-2026,MOVE,0.133,0.9428,0.8878,5993
+10Y gain on the prior week's MOVE change,1991-2026,10 Yr,0.7594,0.4406,0.0848,96
+Change in MOVE on the pre-day,1991-2023,MOVE,0.3336,0.3861,0.3877,5283
+Change in MOVE over the prior week,1991-2023,MOVE,0.2103,1.039,0.8396,5283
+10Y gain on the prior week's MOVE change,1991-2023,10 Yr,0.8528,0.4652,0.0668,84
+Change in MOVE on the pre-day,2024-2026,MOVE,-0.4723,1.0814,0.6623,710
+Change in MOVE over the prior week,2024-2026,MOVE,-0.7668,2.236,0.7316,710
+10Y gain on the prior week's MOVE change,2024-2026,10 Yr,-0.9996,1.8719,0.5933,12

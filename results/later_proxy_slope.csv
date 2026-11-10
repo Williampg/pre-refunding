@@ -1,0 +1,5 @@
+tenor,sample,slope_bp,se,one_sided_p,n,mean_added
+10 Yr,All months with no event,-1.8751,3.2503,0.718,280,1.2061
+10 Yr,Excluding refunding months,-12.0815,8.371,0.9255,147,0.8353
+30 Yr,All months with no event,0.6772,5.8149,0.4536,248,1.1827
+30 Yr,Excluding refunding months,-26.9661,16.9266,0.9444,131,0.8279

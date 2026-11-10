@@ -1,0 +1,25 @@
+symbol,group,window,days,mean_bp,se
+ZN,Pre-announcement days,08:20 to 12:00,9,-5.689,4.901
+ZN,Pre-announcement days,12:00 to 15:00,9,-1.707,4.369
+ZN,Pre-announcement days,15:00 to 17:00,9,5.331,2.804
+ZN,Pre-announcement days,17:00 to 08:20,9,2.228,2.859
+ZN,"Other days, last three of month",08:20 to 12:00,78,-0.215,1.886
+ZN,"Other days, last three of month",12:00 to 15:00,78,0.643,1.349
+ZN,"Other days, last three of month",15:00 to 17:00,74,0.827,1.091
+ZN,"Other days, last three of month",17:00 to 08:20,78,1.213,1.683
+ZN,All other days,08:20 to 12:00,476,-1.291,0.959
+ZN,All other days,12:00 to 15:00,475,-0.497,0.543
+ZN,All other days,15:00 to 17:00,459,-0.141,0.356
+ZN,All other days,17:00 to 08:20,476,0.212,0.828
+ZB,Pre-announcement days,08:20 to 12:00,9,-11.869,9.851
+ZB,Pre-announcement days,12:00 to 15:00,9,-4.118,7.978
+ZB,Pre-announcement days,15:00 to 17:00,9,7.822,5.525
+ZB,Pre-announcement days,17:00 to 08:20,9,0.985,7.783
+ZB,"Other days, last three of month",08:20 to 12:00,78,-4.212,3.751
+ZB,"Other days, last three of month",12:00 to 15:00,78,1.364,2.498
+ZB,"Other days, last three of month",15:00 to 17:00,74,0.517,2.304
+ZB,"Other days, last three of month",17:00 to 08:20,78,3.346,3.352
+ZB,All other days,08:20 to 12:00,476,-1.058,1.809
+ZB,All other days,12:00 to 15:00,475,-0.362,1.025
+ZB,All other days,15:00 to 17:00,459,0.152,0.673
+ZB,All other days,17:00 to 08:20,476,-1.523,1.697

@@ -1,0 +1,13 @@
+test,sample,tenor,coef_bp,se,p,n
+"Bund return, same day",1991-2026,10 Yr Bund,-1.804,4.8841,0.7119,7180
+"Bund return, next day",1991-2026,10 Yr Bund,-0.4438,4.7437,0.9255,7180
+US gain beyond Bunds,1991-2026,10 Yr,7.2271,3.8466,0.0603,7178
+US gain beyond Bunds,1991-2026,30 Yr,4.6473,8.7786,0.5965,6196
+"Bund return, same day",1991-2023,10 Yr Bund,-1.1963,5.1313,0.8157,6484
+"Bund return, next day",1991-2023,10 Yr Bund,-4.337,4.9499,0.3809,6484
+US gain beyond Bunds,1991-2023,10 Yr,9.8034,3.9381,0.0128,6482
+US gain beyond Bunds,1991-2023,30 Yr,9.2606,9.1649,0.3123,5500
+"Bund return, same day",2024-2026,10 Yr Bund,-9.8957,16.4298,0.547,696
+"Bund return, next day",2024-2026,10 Yr Bund,36.4524,14.7146,0.0132,696
+US gain beyond Bunds,2024-2026,10 Yr,-16.6919,13.77,0.2254,696
+US gain beyond Bunds,2024-2026,30 Yr,-28.0832,26.0664,0.2813,696
