@@ -1,6 +1,6 @@
 # Do Treasuries Still Rally Before Refunding Announcements? A Free-Data Replication and Post-Sample Test
 
-William Pham Grevskott, November 2026. The paper is [`paper.pdf`](paper.pdf); its LaTeX source is in `report/`.
+William Pham Grevskott, November 2026. The paper is [`paper.pdf`](paper.pdf).
 
 Wang and Zhao ([Pre-Refunding Announcement Gains in U.S. Treasurys](https://doi.org/10.31235/osf.io/xucf8)) find that long-dated Treasuries earn unusually high returns on the day before Treasury's Monday borrowing estimate. Their sample ends in 2023. This project rebuilds the result on free data, tests the events since in bonds and in futures, and asks how much of the gain is the known month-end rally in Treasuries.
 
@@ -22,7 +22,6 @@ src/data/     downloads Treasury yields, futures, controls and release calendars
 src/analysis/ returns, the event study, planned and exploratory tests
 src/report/   tables, figures and the LaTeX build
 results/      output tables
-report/       LaTeX source, generated tables and figures
 tests/        unit tests
 ```
 
